@@ -1,0 +1,11 @@
+build/
+.vs/
+out/
+*.obj
+*.pdb
+*.ilk
+*.exe
+# файли, що створюються під час запуску
+history.csv
+server_journal.csv
+*_journal.csv

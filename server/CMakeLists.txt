@@ -1,0 +1,16 @@
+# Студент 1: ChatServer (+ тимчасова заглушка helper'а stub_helper)
+if(WIN32)
+  set(PLATFORM_SRC platform_win.cpp)
+else()
+  set(PLATFORM_SRC platform_posix.cpp)
+endif()
+
+add_executable(server server.cpp ${PLATFORM_SRC})
+add_executable(stub_helper stub_helper.cpp)
+
+if(WIN32)
+  target_link_libraries(server PRIVATE ws2_32 psapi)
+else()
+  find_package(Threads REQUIRED)
+  target_link_libraries(server PRIVATE Threads::Threads)
+endif()
