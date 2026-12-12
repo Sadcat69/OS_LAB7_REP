@@ -35,9 +35,9 @@ build.bat
 Кожен учасник додає `CMakeLists.txt` у власну папку — кореневий файл підключає `client/`, `history/`, `tests/` автоматично. Приклад для helper'а:
 
 ```cmake
-add_executable(history_service history_service.cpp)
+add_executable(history history.cpp)
 ```
-Імена виконуваних файлів: `server.exe`, `client.exe`, `history_service.exe`, `test_client.exe`.
+Імена виконуваних файлів: `server.exe`, `client.exe`, `history.exe`, `test_client.exe`.
 
 ## Запуск
 
@@ -47,7 +47,7 @@ build\bin\client.exe --port 50707 --id A
 build\bin\client.exe --port 50707 --id B
 build\bin\client.exe --port 50707 --id C
 ```
-Сервер сам запускає `history_service.exe` з тієї ж папки (параметр `--helper <шлях>` змінює це).
+Сервер сам запускає `history.exe` з тієї ж папки (параметр `--helper <шлях>` змінює це).
 Поки справжнього helper'а немає, використовуйте заглушку:
 `build\bin\server.exe --port 50707 --helper build\bin\stub_helper.exe`.
 Додатково: `--journal <файл>` (за замовчуванням `server_journal.csv`). Сервер слухає **лише 127.0.0.1**.
@@ -80,7 +80,7 @@ EVT;<event_type>;<data1>;...                       сервер -> клієнт 
 | `QUIT` | `REQ;n;A;QUIT` | `RES;n;OK;BYE`, потім сервер закриває з'єднання | — |
 | `JOIN room` | `REQ;n;A;JOIN;study` | `RES;n;OK` | `NOT_FOUND` (кімнати немає), `CONFLICT` (уже в кімнаті) |
 | `LEAVE room` | `REQ;n;A;LEAVE;study` | `RES;n;OK` | `NOT_FOUND`, `CONFLICT` (не учасник) |
-| `SEND id room text` | `REQ;n;A;SEND;M1;study;Hello there` | `RES;n;OK;M1` | `CONFLICT` (не учасник), `DUPLICATE` (id вже був), `BAD_REQUEST` (текст порожній / >80 символів / керуючі символи), `NOT_FOUND`, `HELPER_ERROR` |
+| `SEND id room text` | `REQ;n;A;SEND;M1;study;Hello there` | `RES;n;OK` | `CONFLICT` (не учасник), `DUPLICATE` (id вже був), `BAD_REQUEST` (текст порожній / >80 символів / керуючі символи), `NOT_FOUND`, `HELPER_ERROR` |
 | `HISTORY room` | `REQ;n;A;HISTORY;study` | `RES;n;OK;M1:A:Hello;M2:B:Reply` (по одному полю на повідомлення, не більше 20 найновіших, порядок збереження; порожня історія — `RES;n;OK`) | `CONFLICT` (не учасник), `NOT_FOUND`, `HELPER_ERROR` |
 | `STATS` *(розширення для T7)* | `REQ;n;A;STATS` | `RES;n;OK;<cpu_ms>;<rss_kb>` — CPU (user+kernel) і Working Set **процесу сервера** | `BAD_STATE` |
 

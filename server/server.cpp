@@ -490,7 +490,7 @@ void op_send(const Ctx& x, const string& mid, const string& room, const string& 
     std::lock_guard<std::mutex> lk(G.mu);
     rcpt = members_except(room, x.c->id);  // актуальний склад кімнати на момент ACK
   }
-  succeed(x, mid, "room=" + room + " msg=" + mid);
+  succeed(x, "", "room=" + room + " msg=" + mid);
   push_event(rcpt, "EVT;MESSAGE;" + room + ";" + mid + ";" + x.c->id + ";" + text, x.c->id, "msg=" + mid);
 }
 
@@ -609,7 +609,7 @@ void request_stop() {  // безпечний для виклику з оброб
 void usage(const char* prog) {
   std::fprintf(stderr,
                "Використання: %s --port <1..65535> [--helper <шлях до helper>] [--journal <файл>]\n"
-               "  --helper   за замовчуванням history_service(.exe) поруч із сервером\n"
+               "  --helper   за замовчуванням history(.exe) поруч із сервером\n"
                "  --journal  за замовчуванням server_journal.csv\n",
                prog);
 }
@@ -638,9 +638,9 @@ int main(int argc, char** argv) {
   if (port == 0) { usage(argv[0]); return 2; }
   if (helper_path.empty()) {
 #ifdef _WIN32
-    helper_path = plat::exe_dir() + "\\history_service.exe";
+    helper_path = plat::exe_dir() + "\\history.exe";
 #else
-    helper_path = plat::exe_dir() + "/history_service";
+    helper_path = plat::exe_dir() + "/history";
 #endif
   }
 
