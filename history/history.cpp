@@ -33,7 +33,7 @@
 static const size_t MAX_REQUEST = 512;  // запит від сервера, байтів
 static const size_t MAX_REPLY   = 4096; // відповідь включно з '\n'
 static const size_t MAX_ID      = 16;   // msg_id, client_id, room
-static const size_t MAX_TEXT    = 80;   // текст повідомлення
+static const size_t MAX_TEXT    = 80;   // текст повідомлення, символів UTF-8
 static const size_t MAX_STORED  = 100;  // скінченна межа сховища
 
 struct Message {
@@ -83,9 +83,13 @@ static bool validId(const std::string& s) {
     return true;
 }
 
-// Текст: 1–80 байтів, без ';' і керуючих символів (пробіли дозволені)
+// Текст: 1–80 символів UTF-8, без ';' і керуючих символів (пробіли дозволені).
+// Рахуємо саме символи, а не байти: кирилична літера в UTF-8 займає 2 байти.
 static bool validText(const std::string& s) {
-    if (s.empty() || s.size() > MAX_TEXT) return false;
+    size_t chars = 0;
+    for (char c : s)  // байти-продовження UTF-8 (10xxxxxx) не рахуємо
+        if ((static_cast<unsigned char>(c) & 0xC0) != 0x80) ++chars;
+    if (s.empty() || chars > MAX_TEXT) return false;
     for (char c : s) {
         unsigned char u = static_cast<unsigned char>(c);
         if (c == ';' || u < 0x20 || u == 0x7F) return false;
