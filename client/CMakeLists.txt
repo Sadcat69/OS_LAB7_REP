@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(ChatRoomsClient LANGUAGES CXX)
+add_executable(client main.cpp)
+target_compile_features(client PRIVATE cxx_std_17)
+target_link_libraries(client PRIVATE ws2_32)
