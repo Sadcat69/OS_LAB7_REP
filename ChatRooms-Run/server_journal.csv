@@ -1,0 +1,41 @@
+time;pid;role;client_id;request_id_or_event;operation;result
+2026-12-13 17:12:55.937;25668;server;-;-;HELPER;START pid=13072 path=C:\Users\Олеся\Documents\Codex\2026-12-11\new-chat\outputs\ChatRooms-Run\history.exe
+2026-12-13 17:12:55.943;25668;server;-;-;SERVER;START pid=25668 port=50707 helper_pid=13072
+2026-12-13 17:13:16.448;25668;server;-;-;CONNECT;OK
+2026-12-13 17:13:16.449;25668;server;-;-;DISCONNECT;EOF (connection closed without QUIT)
+2026-12-13 17:13:16.717;25668;server;-;-;CONNECT;OK
+2026-12-13 17:13:16.720;25668;server;A;1;HELLO;OK client=A
+2026-12-13 17:13:16.823;25668;server;-;-;CONNECT;OK
+2026-12-13 17:13:16.827;25668;server;B;1;HELLO;OK client=B
+2026-12-13 17:13:16.897;25668;server;-;-;CONNECT;OK
+2026-12-13 17:13:16.899;25668;server;C;1;HELLO;OK client=C
+2026-12-13 17:16:36.110;16704;server;-;-;HELPER;START pid=22492 path=C:\2course\OS\Lab07\ChatRooms-Run\history.exe
+2026-12-13 17:16:36.113;16704;server;-;-;SERVER;START pid=16704 port=50707 helper_pid=22492
+2026-12-13 17:16:37.379;16704;server;-;-;CONNECT;OK
+2026-12-13 17:16:37.379;16704;server;A;1;HELLO;OK client=A
+2026-12-13 17:16:37.429;16704;server;-;-;CONNECT;OK
+2026-12-13 17:16:37.429;16704;server;B;1;HELLO;OK client=B
+2026-12-13 17:16:37.493;16704;server;-;-;CONNECT;OK
+2026-12-13 17:16:37.493;16704;server;C;1;HELLO;OK client=C
+2026-12-13 17:19:06.786;16704;server;A;2;PROBE;OK
+2026-12-13 17:19:17.242;16704;server;B;2;PROBE;OK
+2026-12-13 17:19:27.021;16704;server;C;2;PROBE;OK
+2026-12-13 17:19:37.532;16704;server;A;3;JOIN;OK room=study
+2026-12-13 17:19:42.928;16704;server;B;3;JOIN;OK room=study
+2026-12-13 17:19:42.928;16704;server;A;EVT:JOIN;DELIVER;OK from=B room=study
+2026-12-13 17:19:52.423;16704;server;C;3;JOIN;OK room=dev
+2026-12-13 17:20:04.305;16704;server;A;4;SEND;OK room=study msg=M1
+2026-12-13 17:20:04.305;16704;server;B;EVT:MESSAGE;DELIVER;OK from=A msg=M1
+2026-12-13 17:20:19.964;16704;server;B;4;SEND;OK room=study msg=M2
+2026-12-13 17:20:19.965;16704;server;A;EVT:MESSAGE;DELIVER;OK from=B msg=M2
+2026-12-13 17:20:58.865;16704;server;C;4;SEND;OK room=dev msg=M3
+2026-12-13 17:21:12.225;16704;server;A;5;JOIN;OK room=dev
+2026-12-13 17:21:12.225;16704;server;C;EVT:JOIN;DELIVER;OK from=A room=dev
+2026-12-13 17:21:20.486;16704;server;A;6;HISTORY;OK room=dev n=1
+2026-12-13 17:21:31.915;16704;server;B;5;HISTORY;ERR:CONFLICT not in dev
+2026-12-13 17:26:56.253;16704;server;B;-;DISCONNECT;recv error: код 10054: An existing connection was forcibly closed by the remote host.
+2026-12-13 17:26:56.258;16704;server;A;EVT:LEAVE;DELIVER;OK from=B room=study
+2026-12-13 17:27:16.879;16704;server;-;-;CONNECT;OK
+2026-12-13 17:27:16.880;16704;server;B;1;HELLO;OK client=B
+2026-12-13 17:28:59.653;16704;server;B;2;SEND;ERR:CONFLICT not in study
+2026-12-13 17:30:56.371;16704;server;A;7;HISTORY;OK room=study n=2

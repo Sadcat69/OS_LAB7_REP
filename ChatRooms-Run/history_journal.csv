@@ -1,0 +1,10 @@
+time;pid;role;client_id;request_id_or_event;operation;result
+2026-12-13 17:16:36.121;22492;history;-;-;START;OK
+2026-12-13 17:19:06.785;22492;history;-;testA;PROBE;OK
+2026-12-13 17:19:17.241;22492;history;-;testB;PROBE;OK
+2026-12-13 17:19:27.021;22492;history;-;testC;PROBE;OK
+2026-12-13 17:20:04.304;22492;history;A;M1;STORE;OK room=study
+2026-12-13 17:20:19.963;22492;history;B;M2;STORE;OK room=study
+2026-12-13 17:20:58.864;22492;history;C;M3;STORE;OK room=dev
+2026-12-13 17:21:20.485;22492;history;-;dev;GET;OK count=1
+2026-12-13 17:30:56.370;22492;history;-;study;GET;OK count=2
